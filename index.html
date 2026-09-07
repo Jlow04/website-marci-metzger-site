@@ -42,7 +42,7 @@
     .site-header .menu-toggle i{display:block;width:20px;margin:5px auto;border-top:1px solid currentColor}
     .site-header .header-cta{position:absolute;right:0;top:50%;transform:translateY(-50%);white-space:nowrap}
     @media(max-width:520px){.site-header .header-cta{padding:8px 11px;font-size:10px}}
-    .site-header .site-nav{position:fixed;inset:0 auto 0 0;z-index:12;display:flex;align-items:flex-start;flex-direction:column;gap:0;width:min(80vw,320px);padding:100px 32px;background:var(--ink);color:#fff;transform:translateX(-100%);transition:transform .3s}
+    .site-header .site-nav{position:fixed;inset:0 auto 0 0;z-index:12;display:flex;align-items:flex-start;flex-direction:column;gap:0;width:min(80vw,320px);padding:100px 32px;background:var(--ink);color:#fff;transform:translateX(-100%);transition:transform .3s;overflow-y:auto;-webkit-overflow-scrolling:touch}
     .site-header .site-nav.is-open{transform:none}
     .site-header .site-nav a{width:100%;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;letter-spacing:.04em}
   </style>
