@@ -42,9 +42,9 @@
     .site-header .menu-toggle i{display:block;width:20px;margin:5px auto;border-top:1px solid currentColor}
     .site-header .header-cta{position:absolute;right:0;top:50%;transform:translateY(-50%);white-space:nowrap}
     @media(max-width:520px){.site-header .header-cta{padding:8px 11px;font-size:10px}}
-    .site-header .site-nav{position:fixed;inset:0 auto 0 0;z-index:12;display:flex;align-items:flex-start;flex-direction:column;gap:0;width:min(80vw,320px);padding:100px 32px;background:var(--ink);color:#fff;transform:translateX(-100%);transition:transform .3s;overflow-y:auto;-webkit-overflow-scrolling:touch}
-    .site-header .site-nav.is-open{transform:none}
-    .site-header .site-nav a{width:100%;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;letter-spacing:.04em}
+    .site-nav{position:fixed;inset:0 auto 0 0;z-index:12;display:flex;align-items:flex-start;flex-direction:column;gap:0;width:min(80vw,320px);padding:100px 32px;background:var(--ink);color:#fff;transform:translateX(-100%);transition:transform .3s;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .site-nav.is-open{transform:none}
+    .site-nav a{width:100%;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;letter-spacing:.04em}
   </style>
   <script type="application/ld+json">
   {
@@ -84,11 +84,11 @@
         <img class="header-logo" src="assets/logo-mark.png" alt="Marci Metzger Homes">
       </a>
       <a class="nav-cta header-cta" href="tel:+12069196886">Call Marci <span aria-hidden="true">↗</span></a>
-      <nav id="site-menu" class="site-nav" aria-label="Primary navigation" data-menu>
-        <a href="#top">Home</a><a href="https://marcimetzger.com/listings">Listings</a><a href="https://marcimetzger.com/lets-move">Let's Move</a><a href="https://marcimetzger.com/about-us">About Us</a>
-      </nav>
     </div>
   </header>
+  <nav id="site-menu" class="site-nav" aria-label="Primary navigation" data-menu>
+    <a href="#top">Home</a><a href="https://marcimetzger.com/listings">Listings</a><a href="https://marcimetzger.com/lets-move">Let's Move</a><a href="https://marcimetzger.com/about-us">About Us</a>
+  </nav>
 
   <main id="main-content">
     <section id="top" class="hero">
