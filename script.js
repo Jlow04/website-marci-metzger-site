@@ -64,7 +64,9 @@ const showHeroSlide = (index) => {
 
 const restartHero = () => {
   window.clearInterval(heroTimer);
-  if (!heroPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), 6500);
+  if (!heroPaused) {
+    heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), 6500);
+  }
 };
 
 heroDots.forEach((dot, index) => dot.addEventListener('click', () => {
