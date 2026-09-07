@@ -50,6 +50,8 @@ const heroDots = [...document.querySelectorAll('[data-hero-dot]')];
 let heroIndex = 0;
 let heroTimer;
 let heroPaused = false;
+let dotClickInProgress = false;
+
 const showHeroSlide = (index) => {
   heroIndex = (index + heroImages.length) % heroImages.length;
   heroImages.forEach((image, itemIndex) => image.classList.toggle('is-active', itemIndex === heroIndex));
@@ -59,13 +61,35 @@ const showHeroSlide = (index) => {
     dot.setAttribute('aria-pressed', String(itemIndex === heroIndex));
   });
 };
+
 const restartHero = () => {
   window.clearInterval(heroTimer);
   if (!heroPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), 6500);
 };
-heroDots.forEach((dot, index) => dot.addEventListener('click', () => { showHeroSlide(index); restartHero(); }));
-document.querySelector('.hero-dots').addEventListener('focusin', () => { heroPaused = true; restartHero(); });
-document.querySelector('.hero-dots').addEventListener('focusout', (event) => { if (!event.currentTarget.contains(event.relatedTarget)) { heroPaused = false; restartHero(); } });
+
+heroDots.forEach((dot, index) => dot.addEventListener('click', () => {
+  dotClickInProgress = true;
+  showHeroSlide(index);
+  restartHero();
+}));
+
+document.querySelector('.hero-dots').addEventListener('focusin', () => {
+  if (dotClickInProgress) {
+    // this focus was caused by the mouse click above, not real keyboard navigation
+    dotClickInProgress = false;
+    return;
+  }
+  heroPaused = true;
+  restartHero();
+});
+
+document.querySelector('.hero-dots').addEventListener('focusout', (event) => {
+  if (!event.currentTarget.contains(event.relatedTarget)) {
+    heroPaused = false;
+    restartHero();
+  }
+});
+
 showHeroSlide(0);
 restartHero();
 
