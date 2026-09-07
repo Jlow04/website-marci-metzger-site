@@ -1,42 +1,13 @@
 document.documentElement.classList.add('js');
 const header = document.querySelector('[data-header]');
 const progress = document.querySelector('[data-scroll-progress]');
-const menuToggle = document.querySelector('[data-menu-toggle]');
-const menu = document.querySelector('[data-menu]');
 
-const closeMenu = () => {
-  menu.classList.remove('is-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-};
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = menu.classList.toggle('is-open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-document.querySelectorAll('[data-menu] a').forEach((link) => link.addEventListener('click', closeMenu));
-document.addEventListener('click', (event) => {
-  if (menu.classList.contains('is-open') && !menu.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeMenu();
-});
-
-const sectionLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
-const sections = sectionLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
 let scrollFrame = null;
 const updateScrollUI = () => {
   header.classList.toggle('is-scrolled', window.scrollY > 30);
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
   progress.style.setProperty('--scroll-progress', ratio);
-  const current = sections.reduce((active, section) => window.scrollY + 140 >= section.offsetTop ? section : active, sections[0]);
-  sectionLinks.forEach((link) => {
-    const isActive = current && link.getAttribute('href') === `#${current.id}`;
-    link.classList.toggle('is-active', isActive);
-    if (isActive) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
   scrollFrame = null;
 };
 const requestScrollUI = () => { if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateScrollUI); };
