@@ -1,6 +1,26 @@
 document.documentElement.classList.add('js');
 const header = document.querySelector('[data-header]');
 const progress = document.querySelector('[data-scroll-progress]');
+const menuToggle = document.querySelector('[data-menu-toggle]');
+const menu = document.querySelector('[data-menu]');
+
+const closeMenu = () => {
+  menu.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+};
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = menu.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+document.querySelectorAll('[data-menu] a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('click', (event) => {
+  if (menu.classList.contains('is-open') && !menu.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMenu();
+});
 
 let scrollFrame = null;
 const updateScrollUI = () => {
